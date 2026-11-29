@@ -58,7 +58,7 @@ export default function Student() {
             <TableBody>
               {student.map((studenttable) => (
                 <TableRow key={studenttable.ID}>
-                  <TableCell component="th" scope="row">
+                  <TableCell >
                     {studenttable.ID}
                   </TableCell>
                   <TableCell >{studenttable.name}</TableCell>

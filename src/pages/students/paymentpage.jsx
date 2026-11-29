@@ -46,8 +46,6 @@ export default function Paymentpage() {
                 <TableCell>ID</TableCell>
                 <TableCell align="right">name</TableCell>
                 <TableCell align="right">totalpaid</TableCell>
-                <TableCell align="right">subjectname</TableCell>
-                <TableCell align="right">code</TableCell>
                 <TableCell align="right">type</TableCell>
                 <TableCell align="right">Status</TableCell>
               </TableRow>
@@ -56,17 +54,13 @@ export default function Paymentpage() {
             <TableBody>
               {payment.map((studentpayment) => (
                 <TableRow key={studentpayment.ID}>
-                  <TableCell component="th" scope="row">
+                  <TableCell >
                     {studentpayment.ID}
                   </TableCell>
                   <TableCell align="right">{studentpayment.name}</TableCell>
                   <TableCell align="right">
                     {studentpayment.totalpaid}
                   </TableCell>
-                  <TableCell align="right">
-                    {studentpayment.subjectname}
-                  </TableCell>
-                  <TableCell align="right">{studentpayment.code}</TableCell>
                   <TableCell align="right">{studentpayment.type}</TableCell>
                   <TableCell align="right">{studentpayment.status}</TableCell>
                 </TableRow>

@@ -53,7 +53,7 @@ test("renders dashboard counts and active exams from the API", async () => {
     REACT_APP_API_backendURL9: "http://localhost:3200/totalexams",
     REACT_APP_API_backendURL10: "http://localhost:3200/totalcenter",
     REACT_APP_API_backendURL11: "http://localhost:3200/totalspecialization",
-    REACT_APP_API_backendURL12: "http://localhost:3200/totalcoordintator",
+    REACT_APP_API_backendURL12: "http://localhost:3200/statuspayment",
     REACT_APP_API_backendURL13: "http://localhost:3200/examstable",
   };
   Object.assign(process.env, endpoints);
@@ -65,7 +65,15 @@ test("renders dashboard counts and active exams from the API", async () => {
       "/totalexams": { totalexams: 15 },
       "/totalcenter": { totalcenter: 8 },
       "/totalspecialization": { totalspecialization: 4 },
-      "/totalcoordintator": { Totalcoordintator: 3 },
+      "/statuspayment": [
+        {
+          ID: 21,
+          studentname: "Ahmed",
+          subjectname: "Web development",
+          amount: 150,
+          type: "Cash",
+        },
+      ],
       "/examstable": [
         {
           ID: 6,
@@ -83,7 +91,8 @@ test("renders dashboard counts and active exams from the API", async () => {
   render(<Dashbord />);
 
   expect(await screen.findByText("Main center")).toBeInTheDocument();
-  expect(screen.getByText("Web development")).toBeInTheDocument();
+  expect(await screen.findByText("Ahmed")).toBeInTheDocument();
+  expect(screen.getAllByText("Web development")).toHaveLength(2);
   expect(screen.getByText("14")).toBeInTheDocument();
   expect(screen.getByText("8")).toBeInTheDocument();
 });

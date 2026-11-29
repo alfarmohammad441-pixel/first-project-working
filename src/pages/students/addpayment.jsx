@@ -2,9 +2,9 @@ import axios from "axios";
 import "./studentpage.css";
 import { useEffect, useState } from "react";
 export default function AddPayment() {
-  const [payment, setpayment] = useState("");
+  const [studentpayment, setstudentpayment] = useState("");
   const [paymenttype, setpaymenttype] = useState("");
-  const [studentname, setstudentname] = useState("");
+  const [name, setname] = useState("");
   const [amount, setamount] = useState("");
   const [subjectname, setsubjectname] = useState("");
   const [status, setstatus] = useState("");
@@ -13,7 +13,7 @@ export default function AddPayment() {
     axios
       .get(backendURL3)
       .then((response) => {
-        setpayment(response.data);
+        setstudentpayment(response.data);
       })
       .catch((error) => {
         console.error("Error:", error);
@@ -21,7 +21,7 @@ export default function AddPayment() {
   });
 
   const handleAddpayment = () => {
-    return console.log(payment);
+    return console.log(studentpayment);
   };
 
   return (
@@ -45,24 +45,9 @@ export default function AddPayment() {
           <input
             aria-label="Subject name"
             placeholder="student name"
-            value={studentname}
-            onChange={(e) => setstudentname(e.target.value)}
+            value={name}
+            onChange={(e) => setname(e.target.value)}
           />
-        </div>
-
-        <div className="add-subject-row">
-          <label>Coord Name</label>
-          <br />
-          <select
-            aria-label="Coord name"
-            placeholder="Coord name"
-            value={subjectname}
-            onChange={(e) => setsubjectname(e.target.value)}
-          >
-            <option value="Dr. Ahmed">مهارات الحاسوب</option>
-            <option value="Dr. Mohamed">مقدمة بالبرمجة </option>
-            <option value="Dr. Ali">انظمة التشغيل</option>
-          </select>
         </div>
 
         <div className="add-subject-row">

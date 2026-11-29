@@ -37,9 +37,10 @@ export default function Exams() {
         </div>
         <button className="studentbutton">filter</button>
         <div className="student">
-          <Table className="student-table">
-            <TableHead>
+          <Table >
+            <TableHead className="student-table">
               <TableRow>
+                <TableCell>ID</TableCell>
                 <TableCell>name</TableCell>
                 <TableCell>subjectname</TableCell>
                 <TableCell>email</TableCell>
@@ -54,9 +55,8 @@ export default function Exams() {
             <TableBody>
               {exam.map((studentexams) => (
                 <TableRow key={studentexams.ID}>
-                  <TableCell component="th" scope="row">
-                    {studentexams.name}
-                  </TableCell>
+                  <TableCell>{studentexams.ID}</TableCell>
+                  <TableCell>{studentexams.name}</TableCell>
                   <TableCell >
                     {studentexams.subjectname}
                   </TableCell>

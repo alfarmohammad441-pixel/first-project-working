@@ -50,9 +50,7 @@ export default function Subject() {
             <TableBody>
               {subject.map((subjecttable) => (
                 <TableRow key={subjecttable.ID}>
-                  <TableCell component="th" scope="row">
-                    {subjecttable.ID}
-                  </TableCell>
+                  <TableCell>{subjecttable.ID}</TableCell>
                   <TableCell>{subjecttable.name}</TableCell>
                   <TableCell>
                     {subjecttable.credithours}
