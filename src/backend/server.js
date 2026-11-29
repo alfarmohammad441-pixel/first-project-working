@@ -191,6 +191,23 @@ app.get("/examstable", async (_, res) => {
   }
 });
 
+app.get("/statuspayment", async (_, res) => {
+  try {
+    const statuspayment = await query(
+      "SELECT paymenttable.ID, studenttable.name AS studentname, subjecttable.name AS subjectname, paymenttable.type, paymenttable.amount, paymenttable.status FROM subjecttable INNER JOIN (studenttable INNER JOIN paymenttable ON studenttable.ID = paymenttable.stuid) ON subjecttable.ID = paymenttable.subid"
+    );
+    res.json(
+      statuspayment
+        .filter(
+          (payment) =>
+            String(payment.status ?? "").trim() === "غير مدفوعة",
+        )
+        .map(({ status, ...statuspayment }) => statuspayment),
+    );
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
 const PORT = process.env.PORT || 3200;
 
 app.listen(PORT, () => {

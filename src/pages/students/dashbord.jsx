@@ -15,18 +15,21 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { useState, useEffect } from "react";
+import "./studentpage.css";
 
 export default function Dashbord() {
   const [activeexams, setactiveexams] = useState([]);
   const [activeExamsLoading, setActiveExamsLoading] = useState(true);
   const [activeExamsError, setActiveExamsError] = useState(false);
+  const [statuspayment, setstatuspayment] = useState([]);
+  const [statusPaymentLoading, setStatusPaymentLoading] = useState(true);
+  const [statusPaymentError, setStatusPaymentError] = useState(false);
   const [totalStudent, setTotalStudent] = useState(null);
   const [totalSubject, setTotalSubject] = useState(null);
   const [totalpayment, setTotalpayment] = useState(null);
   const [totalcenter, setTotalcenter] = useState(null);
   const [totalspecialization, setTotalspecialization] = useState(null);
   const [Totalexams, setTotalexams] = useState(null);
-  const [Totalcoordintator, setTotalcoordintator] = useState(null);
   const [loading, setLoading] = useState(true);
   const backendURL6 = process.env.REACT_APP_API_backendURL6;
   const backendURL7 = process.env.REACT_APP_API_backendURL7;
@@ -36,6 +39,33 @@ export default function Dashbord() {
   const backendURL11 = process.env.REACT_APP_API_backendURL11;
   const backendURL12 = process.env.REACT_APP_API_backendURL12;
   const backendURL13 = process.env.REACT_APP_API_backendURL13;
+
+  useEffect(() => {
+    if (!backendURL12) {
+      console.warn("Missing status payment API URL configuration");
+      setStatusPaymentError(true);
+      setStatusPaymentLoading(false);
+      return;
+    }
+
+    axios
+      .get(backendURL12, { timeout: 10000 })
+      .then(({ data }) => {
+        if (!Array.isArray(data)) {
+          console.error("Status payment API returned an invalid response:", data);
+          setStatusPaymentError(true);
+          return;
+        }
+        setStatusPaymentError(false);
+        setstatuspayment(data);
+      })
+      .catch((error) => {
+        console.error("Status payment API error:", error);
+        setStatusPaymentError(true);
+      })
+      .finally(() => setStatusPaymentLoading(false));
+  }, [backendURL12]);
+
 
   useEffect(() => {
     if (!backendURL13) {
@@ -53,6 +83,7 @@ export default function Dashbord() {
           setActiveExamsError(true);
           return;
         }
+        setActiveExamsError(false);
         setactiveexams(data);
       })
       .catch((error) => {
@@ -71,7 +102,6 @@ export default function Dashbord() {
         backendURL9,
         backendURL10,
         backendURL11,
-        backendURL12,
       ].map((url) =>
         url
           ? axios.get(url, { timeout: 10000 })
@@ -85,7 +115,6 @@ export default function Dashbord() {
         examsResult,
         centerResult,
         specializationResult,
-        coordintatorResult,
       ]) => {
         if (studentResult.status === "fulfilled") {
           setTotalStudent(studentResult.value.data);
@@ -125,15 +154,6 @@ export default function Dashbord() {
             specializationResult.reason,
           );
         }
-
-        if (coordintatorResult.status === "fulfilled") {
-          setTotalcoordintator(coordintatorResult.value.data);
-        } else {
-          console.error(
-            "coordintator count API error:",
-            coordintatorResult.reason,
-          );
-        }
         setLoading(false);
       },
     );
@@ -144,7 +164,6 @@ export default function Dashbord() {
     backendURL9,
     backendURL10,
     backendURL11,
-    backendURL12,
   ]);
 
   const studentCount =
@@ -189,13 +208,6 @@ export default function Dashbord() {
         null)
       : totalspecialization;
 
-  const coordintatorCount =
-    typeof Totalcoordintator === "object" && Totalcoordintator !== null
-      ? (Totalcoordintator.Totalcoordintator ??
-        Totalcoordintator.Totalcoordintator ??
-        Totalcoordintator.count ??
-        null)
-      : Totalcoordintator;
   return (
     <div className="table">
       <h1>Dash bourd</h1>
@@ -248,53 +260,24 @@ export default function Dashbord() {
           <label> عدد الاختصاصات</label>
           <br />
           <label>{loading ? "..." : specializationCount ?? "غير متاح"}</label>
-          <br />
-        </div>
-        <div className="total-coordintator">
-          <Users />
-          <br />
-          <label> عدد الدكاترة</label>
-          <br />
-          <label>{loading ? "..." : coordintatorCount ?? "غير متاح"}</label>
-          <br />
         </div>
       </div>
-      <br />
-      <TableContainer component={Paper}>
-        <br />
-        <Table className="active_table">
-          <TableHead>
+      <div className="dashboard-tables">
+      <TableContainer component={Paper} className="dashboard-table">
+        <h3 className="dashboard-table-title">الامتحانات النشطة</h3>
+        <Table>
+          <TableHead className="exams_table">
             <TableRow>
               <TableCell align="center">ID</TableCell>
-              <TableCell align="center">examdate</TableCell>
-              <TableCell align="center">subjectname</TableCell>
-              <TableCell align="center">starttime</TableCell>
-              <TableCell align="center">endtime</TableCell>
-              <TableCell align="center">examname</TableCell>
+              <TableCell align="center">Exam date</TableCell>
+              <TableCell align="center">Subject</TableCell>
+              <TableCell align="center">Start time</TableCell>
+              <TableCell align="center">End time</TableCell>
+              <TableCell align="center">Exam name</TableCell>
             </TableRow>
           </TableHead>
-
           <TableBody>
-            {activeExamsLoading ? (
-              <TableRow>
-                <TableCell align="center" colSpan={6}>
-                  جارٍ تحميل الامتحانات...
-                </TableCell>
-              </TableRow>
-            ) : activeExamsError ? (
-              <TableRow>
-                <TableCell align="center" colSpan={6}>
-                  تعذر تحميل الامتحانات
-                </TableCell>
-              </TableRow>
-            ) : activeexams.length === 0 ? (
-              <TableRow>
-                <TableCell align="center" colSpan={6}>
-                  لا توجد امتحانات نشطة
-                </TableCell>
-              </TableRow>
-            ) : (
-              activeexams.map((examstable) => (
+            {activeexams.map((examstable) => (
                 <TableRow key={examstable.ID}>
                   <TableCell align="center">{examstable.ID}</TableCell>
                   <TableCell align="center">{examstable.examdate}</TableCell>
@@ -304,10 +287,38 @@ export default function Dashbord() {
                   <TableCell align="center">{examstable.examname}</TableCell>
                 </TableRow>
               ))
-            )}
+            }
           </TableBody>
         </Table>
       </TableContainer>
+       <TableContainer component={Paper} className="dashboard-table">
+        <h3 className="dashboard-table-title">حالة الدفعات غير المدفوعة</h3>
+        <Table>
+          <TableHead className="exams_table">
+            <TableRow>
+              <TableCell align="center">ID</TableCell>
+              <TableCell align="center">Student name</TableCell>
+              <TableCell align="center">Subject name</TableCell>
+              <TableCell align="center">Amount</TableCell>
+              <TableCell align="center">Payment type</TableCell>
+            </TableRow>
+          </TableHead>
+
+          <TableBody>
+            {statuspayment.map((statuspayment) => (
+                <TableRow key={statuspayment.ID}>
+                  <TableCell align="center">{statuspayment.ID}</TableCell>
+                  <TableCell align="center">{statuspayment.studentname}</TableCell>
+                  <TableCell align="center">{statuspayment.subjectname}</TableCell>
+                  <TableCell align="center">{statuspayment.amount}</TableCell>
+                  <TableCell align="center">{statuspayment.type}</TableCell>
+                </TableRow>
+              ))
+            }
+          </TableBody>
+        </Table>
+       </TableContainer>
+      </div>
     </div>
   );
 }

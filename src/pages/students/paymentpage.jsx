@@ -56,7 +56,7 @@ export default function Paymentpage() {
             <TableBody>
               {payment.map((studentpayment) => (
                 <TableRow key={studentpayment.ID}>
-                  <TableCell component="th" scope="row">
+                  <TableCell >
                     {studentpayment.ID}
                   </TableCell>
                   <TableCell align="right">{studentpayment.name}</TableCell>

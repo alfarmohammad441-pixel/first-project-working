@@ -135,25 +135,21 @@ textarea {
 .student::-webkit-scrollbar-thumb {
   border: 2px solid #f1f3f6;
   border-radius: 8px;
-  background: #ccb7b7;
+  background: linear-gradient(450deg,rgb(91, 29, 29),white);
 }
 .data-table-container::-webkit-scrollbar-thumb:hover,
 .student::-webkit-scrollbar-thumb:hover {
-  background: #a88d8d;
+background: linear-gradient(450deg,rgb(91, 29, 29),white);
 }
 .student-table {
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  margin-left: 0;
+
 }
 
 .student-table th {
   position: sticky;
   top: 0;
-  z-index: 1;
-  background: #f7f9fc;
-  color: #785d5d;
+  background: linear-gradient(450deg,rgb(91, 29, 29),white);
   font-weight: 700;
   text-transform: capitalize;
 }
@@ -298,28 +294,67 @@ textarea {
   margin-left: 40px;
 }
 
-.total-coordintator {
-  font-weight: bold;
-  background: #f5f5f5;
-  box-shadow: 0px 1px 20px rgba(253, 45, 236, 0.59);
-  width: 200px;
-  padding: 15px;
-  color: rgba(247, 86, 234, 0.99);
-  font-size: larger;
-  border-color: rgba(114, 111, 111, 0.993);
-  border-style: dashed;
-  border-radius: 20px;
-  margin-left: 40px;
-}
-
 .tabl-payment{
   border: 1px solid #e4e8ef;
   border-radius: 20px;
   background-color: brown;
   align-content: center;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 5px 20px rgba(255, 255, 255, 0.727);
   padding: 10px;
   margin-top: 300px;
 }
 
+.active_table{
+  margin-top: 50px;
+  overflow: auto !important;
+  max-height: 400px;
+  max-width: 50%;
+  position: absolute;
+}
 
+.dashboard-tables {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 90px;
+  width: 100%;
+  direction: rtl;
+}
+
+.dashboard-table {
+  max-height: 400px;
+  overflow: auto;
+  direction: ltr;
+  box-shadow: 0 5px 20px rgba(255, 255, 255, 0.727);
+  border-radius: 20px;
+}
+
+.dashboard-table-title {
+  margin: 16px;
+  text-align: center;
+  direction: rtl;
+}
+
+.exams_table{
+background: linear-gradient(450deg,rgb(99, 32, 32),white);
+
+}
+
+.active_table{
+  margin-top: 50px;
+  overflow: auto !important;
+  max-height: 400px;
+  max-width: 50%;
+  position: absolute;
+}
+
+.exams_table{
+background: linear-gradient(450deg,rgb(99, 32, 32),white);
+
+}
+
+.paymentpaid_table{
+  display: flex;
+  flex-direction: row;
+  margin-left: 500px;
+}
