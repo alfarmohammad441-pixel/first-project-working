@@ -261,7 +261,8 @@ export default function Dashbord() {
           <label>{loading ? "..." : specializationCount ?? "غير متاح"}</label>
         </div>
       </div>
-      <div className="dashboard-tables1">
+      <br />
+     <div className="dashboard-tables1">
       <div className="dashboard-tables">
          <h3 className="dashboard-table-title">الامتحانات النشطة</h3>
       <TableContainer component={Paper} className="dashboard-table">
@@ -326,6 +327,6 @@ export default function Dashbord() {
       </div>
    </div>
     </div>
-  </div>
+    </div>
   );
 }
