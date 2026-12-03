@@ -9,7 +9,6 @@ import Dashbordadmin from "./pages/admin/Dashbordadmin.jsx";
 import Layout from "./components/layout";
 import AddSubject from "./pages/students/addsubject.jsx";
 import AddPayment from "./pages/students/addpayment.jsx";
-
 function App() {
   return (
     <Routes>

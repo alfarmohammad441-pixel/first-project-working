@@ -16,8 +16,10 @@ import {
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import "./studentpage.css";
+import StudentSpecialization from "./studentspecalization";
 
 export default function Dashbord() {
+
   const [activeexams, setactiveexams] = useState([]);
   const [activeExamsLoading, setActiveExamsLoading] = useState(true);
   const [activeExamsError, setActiveExamsError] = useState(false);
@@ -265,6 +267,7 @@ export default function Dashbord() {
      <div className="dashboard-tables1">
       <div className="dashboard-tables">
          <h3 className="dashboard-table-title">الامتحانات النشطة</h3>
+         <StudentSpecialization />
       <TableContainer component={Paper} className="dashboard-table">
         <Table>
           <TableHead className="exams_table1">
@@ -293,6 +296,7 @@ export default function Dashbord() {
           </TableBody>
         </Table>
       </TableContainer>
+      
       </div>
       <div className="dashboard-tables">
      <h3 className="dashboard-table-title">الدفعات الغير المدفوعة</h3>

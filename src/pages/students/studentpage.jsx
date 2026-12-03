@@ -14,20 +14,34 @@ import axios from "axios";
 export default function Student() {
   const navigate = useNavigate();
   const [student, setstudent] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
   const backendURL2 = process.env.REACT_APP_API_backendURL2;
+
   useEffect(() => {
+    if (!backendURL2) {
+      console.warn("Missing student API URL configuration");
+      return;
+    }
+
     axios
-      .get(backendURL2)
-      .then((response) => {
-        setstudent(response.data);
+      .get(backendURL2, { timeout: 10000 })
+      .then(({ data }) => {
+        setstudent(Array.isArray(data) ? data : []);
       })
       .catch((error) => {
         console.error("Error:", error);
       });
-  });
+  }, [backendURL2]);
+
   function handleAdd() {
     navigate("/addsubject");
   }
+
+  const filteredStudents = student.filter((studenttable) =>
+    Object.values(studenttable).some((value) =>
+      String(value ?? "").toLowerCase().includes(searchTerm.toLowerCase()),
+    ),
+  );
 
   return (
     <>
@@ -40,7 +54,12 @@ export default function Student() {
         <TableContainer component={Paper}></TableContainer>
         <div className="search">
           <Search size={30} />
-          <input type="text" placeholder="Search..."/>
+          <input
+            type="text"
+            placeholder="Search..."
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+          />
         </div>
         <button className="studentbutton">filter</button>
         <div className="student">
@@ -56,7 +75,7 @@ export default function Student() {
             </TableHead>
 
             <TableBody>
-              {student.map((studenttable) => (
+              {filteredStudents.map((studenttable) => (
                 <TableRow key={studenttable.ID}>
                   <TableCell >
                     {studenttable.ID}
