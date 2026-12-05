@@ -264,10 +264,11 @@ export default function Dashbord() {
         </div>
       </div>
       <br />
-     <div className="dashboard-tables1">
       <div className="dashboard-tables">
+      <StudentSpecialization />
+     <div className="dashboard-tables1">
+      <div >
          <h3 className="dashboard-table-title">الامتحانات النشطة</h3>
-         <StudentSpecialization />
       <TableContainer component={Paper} className="dashboard-table">
         <Table>
           <TableHead className="exams_table1">
@@ -296,9 +297,8 @@ export default function Dashbord() {
           </TableBody>
         </Table>
       </TableContainer>
-      
       </div>
-      <div className="dashboard-tables">
+      <div >
      <h3 className="dashboard-table-title">الدفعات الغير المدفوعة</h3>
        <div >
        <TableContainer component={Paper} className="dashboard-table">
@@ -326,11 +326,11 @@ export default function Dashbord() {
             }
           </TableBody>
         </Table>
-
        </TableContainer>
       </div>
    </div>
     </div>
     </div>
+     </div>
   );
 }

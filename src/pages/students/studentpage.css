@@ -287,18 +287,6 @@ textarea {
   margin-left: 40px;
 }
 
-.total-specalization {
-  font-weight: bold;
-  background: #fff;
-  box-shadow: 0px 1px 20px rgba(128, 112, 180, 0.518);
-  width: 250px;
-  padding: 15px;
-  color: #2E6F65;
-  font-size: larger;
-  border-style: outset;
-  border-radius: 20px;
-  margin-left: 40px;
-}
 
 .total-coordintator {
   font-weight: bold;
@@ -311,13 +299,13 @@ textarea {
   border-color: rgba(114, 111, 111, 0.993);
   border-style: dashed;
   border-radius: 20px;
-  margin-left: 40px;
+  margin-left: 200px;
 }
 
 .tabl-payment{
   border: 1px solid #e4e8ef;
   border-radius: 20px;
-  align-content: center;
+  align-content: right;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.02);
   padding: 10px;
   margin-top: 300px;
@@ -330,22 +318,31 @@ textarea {
   max-width: 100%;
 }
 
+
 .dashboard-tables1 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  .grid-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 15px;
+  }
   margin-top: 30px;
   width: 100%;
   direction: rtl;
   border-radius: 20px;
   padding: 20px;
+  margin-left: 100px;
 }
 .dashboard-tables {
   margin: 15px;
-  width: 50%;
-  margin-left: 50%;
+  width: 98%;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
   box-shadow: 0px 1px 20px rgb(203, 180, 180);
   border-radius: 20px;
+
+  
 }
 .dashboard-table {
   max-height: 250px;
@@ -356,18 +353,12 @@ textarea {
 }
 
 .dashboard-table-title {
-  margin: 16px;
+  margin: 50px;
   text-align: center;
   direction: rtl;
 }
 
-.active_table {
-  margin-top: 50px;
-  overflow: auto !important;
-  max-height: 250px;
-  width: 100%;
-  position: absolute;
-}
+
 
 .exams_table1 {
     background: #E2E8F0;
@@ -381,11 +372,11 @@ textarea {
   display: flex;
   flex-direction: row;
   width: 100%;
-  position: absolute;
 }
 
-.chart {
-  margin: 0;
-  padding: 0;
-  background-color: rgb(172, 0, 0);
+.student-specalization {
+  width: 100%;
+  height: 250px;
+  margin-left: 20px;
+  margin-top: 30px;
 }

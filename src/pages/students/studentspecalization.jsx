@@ -20,9 +20,8 @@ const data = [
 
 export default function StudentSpecialization() {
   return (
-    <section>
-      <h1>Student Specialization</h1>
-      <div style={{ width: "100%", height: 320 }}>
+    <section className="student-specalization">
+      <h4 className="dashboard-table-title">Student Specialization</h4>
         <ResponsiveContainer>
           <BarChart data={data}>
             <CartesianGrid strokeDasharray="3 3" />
@@ -33,7 +32,7 @@ export default function StudentSpecialization() {
             <Bar dataKey="students" fill="#8884d8" />
           </BarChart>
         </ResponsiveContainer>
-      </div>
+
     </section>
   );
 }
