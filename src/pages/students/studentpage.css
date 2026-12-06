@@ -331,7 +331,7 @@ textarea {
   direction: rtl;
   border-radius: 20px;
   padding: 20px;
-  margin-left: 100px;
+  margin-left: 20px;
 }
 .dashboard-tables {
   margin: 15px;
@@ -375,8 +375,9 @@ textarea {
 }
 
 .student-specalization {
-  width: 100%;
+  width:2000px;
   height: 250px;
   margin-left: 20px;
-  margin-top: 30px;
+  margin-top: 15px;
+  padding: 50px;
 }

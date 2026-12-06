@@ -208,6 +208,17 @@ app.get("/statuspayment", async (_, res) => {
     res.status(500).json({ error: e.message });
   }
 });
+
+app.get("/studentspecalization", async (_, res) => {
+  try {
+    const studentSpecialization = await query(
+      "SELECT specializationtable.name AS specalname, Count(studenttable.ID) AS students FROM specializationtable LEFT JOIN studenttable ON specializationtable.ID = studenttable.speid GROUP BY specializationtable.name, specializationtable.ID ORDER BY specializationtable.name"
+    );
+    res.json(studentSpecialization);
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
 const PORT = process.env.PORT || 3200;
 
 app.listen(PORT, () => {

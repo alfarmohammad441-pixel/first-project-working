@@ -21,7 +21,7 @@ import StudentSpecialization from "./studentspecalization";
 export default function Dashbord() {
 
   const [activeexams, setactiveexams] = useState([]);
-  const [activeExamsLoading, setActiveExamsLoading] = useState(true);
+  const [ActiveExamsLoading,setActiveExamsLoading] = useState(true);
   const [activeExamsError, setActiveExamsError] = useState(false);
   const [statuspayment, setstatuspayment] = useState([]);
   const [statusPaymentLoading, setStatusPaymentLoading] = useState(true);
