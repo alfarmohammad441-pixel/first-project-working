@@ -9,6 +9,10 @@
   overflow: auto;
 }
 
+.sidebar-backdrop {
+  display: none;
+}
+
 .app-layout.page-dark,
 .app-layout.page-dark .main-content {
   background: #222;
@@ -24,4 +28,15 @@
 .app-layout.page-dark .main-content .table h1,
 .app-layout.page-dark .main-content .add-subject {
 color:#fff;
+}
+
+@media (max-width: 900px) {
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 72px 0 0;
+    z-index: 30;
+    border: 0;
+    background: rgba(0, 0, 0, 0.35);
+  }
 }

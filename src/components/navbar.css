@@ -9,6 +9,7 @@
   background: linear-gradient(145deg, #26090b 0%, #3f1518 52%, #bf6267 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   position: absolute;
+  z-index: 50;
 }
 .navbar-search {
   display: flex;

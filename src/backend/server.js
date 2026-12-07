@@ -212,7 +212,7 @@ app.get("/statuspayment", async (_, res) => {
 app.get("/studentspecalization", async (_, res) => {
   try {
     const studentSpecialization = await query(
-      "SELECT specializationtable.name AS specalname, Count(studenttable.ID) AS students FROM specializationtable LEFT JOIN studenttable ON specializationtable.ID = studenttable.speid GROUP BY specializationtable.name, specializationtable.ID ORDER BY specializationtable.name"
+      "SELECT specializationtable.code, Count(studenttable.ID) AS students FROM specializationtable LEFT JOIN studenttable ON specializationtable.ID = studenttable.speid GROUP BY specializationtable.code, specializationtable.ID ORDER BY specializationtable.code"
     );
     res.json(studentSpecialization);
   } catch (e) {

@@ -13,6 +13,7 @@ import { useNavigate } from "react-router";
 
 export default function Paymentpage() {
   const navigate=useNavigate();
+  const [searchpayment, setSearchpayment] = useState("");
   const [payment, setpayment] = useState([]);
   const backendURL3 = process.env.REACT_APP_API_backendURL3;
   useEffect(() => {
@@ -28,17 +29,26 @@ export default function Paymentpage() {
   function handleaddpayment(){
     navigate("/addpayment")
   }
+    const filteredPayments = payment.filter((studentpayment) =>
+      String(studentpayment.name ?? "").toLowerCase().includes(searchpayment.toLowerCase()),
+  );
+
   return (
     <>
       <div className="table">
-        <h1>payment</h1>{" "}
+        <h1>payment</h1>
         <button className="add-student-button" onClick={handleaddpayment}> +Add payment</button>
         <TableContainer component={Paper}></TableContainer>
         <div className="search">
           <Search size={30} />
-          <input type="text" placeholder="Search..." />
+          <input
+            type="text"
+            placeholder="Search..."
+            value={searchpayment}
+            onChange={(event) => setSearchpayment(event.target.value)}
+          />
         </div>
-        <button className="studentbutton">filter</button>
+        <button className="studentbutton">update</button>
         <div className="student">
           <Table className="student-table">
             <TableHead>
@@ -52,7 +62,7 @@ export default function Paymentpage() {
             </TableHead>
 
             <TableBody>
-              {payment.map((studentpayment) => (
+              {filteredPayments.map((studentpayment) => (
                 <TableRow key={studentpayment.ID}>
                   <TableCell >
                     {studentpayment.ID}

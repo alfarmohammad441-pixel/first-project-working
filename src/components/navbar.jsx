@@ -1,7 +1,7 @@
 import { Search, Menu, Sun, Bell } from "lucide-react";
 import "./navbar.css";
 
-function Navbar({ isDarkPage, onToggleTheme }) {
+function Navbar({ isDarkPage, onToggleTheme, isSidebarOpen, onToggleSidebar }) {
   return (
     <header className="navbar">
       <div className="navbar-search">
@@ -12,8 +12,11 @@ function Navbar({ isDarkPage, onToggleTheme }) {
         <button
           className="navbar-button"
           type="button"
-          aria-label="Open menu"
-          title="Open menu"
+          aria-label={isSidebarOpen ? "Close menu" : "Open menu"}
+          title={isSidebarOpen ? "Close menu" : "Open menu"}
+          aria-controls="app-sidebar"
+          aria-expanded={isSidebarOpen}
+          onClick={onToggleSidebar}
         >
           <Menu size={18} />
         </button>

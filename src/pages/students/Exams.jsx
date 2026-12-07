@@ -12,6 +12,7 @@ import axios from "axios";
 
 export default function Exams() {
   const [exam, setexam] = useState([]);
+  const [searchexams, setSearchexams] = useState("");
   const backendURL4 = process.env.REACT_APP_API_backendURL4;
   useEffect(() => {
     axios
@@ -24,20 +25,31 @@ export default function Exams() {
         console.error("Error:", error);
       });
   });
+  
+
+  const filteredExams = exam.filter((studentexams) =>
+  String(studentexams.name ?? "")
+    .toLowerCase()
+    .includes(searchexams.toLowerCase())    
+  );
   return (
     <>
       <div className="table">
         <h1>Exams</h1>
-      
 
         <TableContainer component={Paper}></TableContainer>
         <div className="search">
           <Search size={30} />
-          <input type="text" placeholder="Search..." />
+          <input
+            type="text"
+             placeholder="Search..."
+            value={searchexams}
+            onChange={(event) => setSearchexams(event.target.value)}
+          />
         </div>
         <button className="studentbutton">filter</button>
         <div className="student">
-          <Table >
+          <Table>
             <TableHead className="student-table">
               <TableRow>
                 <TableCell>ID</TableCell>
@@ -51,18 +63,16 @@ export default function Exams() {
                 <TableCell>status</TableCell>
               </TableRow>
             </TableHead>
-
+             
             <TableBody>
-              {exam.map((studentexams) => (
+              {filteredExams.map((studentexams) => (
                 <TableRow key={studentexams.ID}>
                   <TableCell>{studentexams.ID}</TableCell>
                   <TableCell>{studentexams.name}</TableCell>
-                  <TableCell >
-                    {studentexams.subjectname}
-                  </TableCell>
+                  <TableCell>{studentexams.subjectname}</TableCell>
                   <TableCell>{studentexams.email}</TableCell>
                   <TableCell>{studentexams.code}</TableCell>
-                  <TableCell>{studentexams.Date}</TableCell> 
+                  <TableCell>{studentexams.Date}</TableCell>
                   <TableCell>{studentexams.starttime}</TableCell>
                   <TableCell>{studentexams.endtime}</TableCell>
                   <TableCell>{studentexams.status}</TableCell>

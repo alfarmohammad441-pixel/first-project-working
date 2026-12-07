@@ -48,8 +48,8 @@ export default function StudentSpecialization() {
     (
         <ResponsiveContainer width="100%" height={300}>
           <BarChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="specalname" />
+            <CartesianGrid strokeDasharray="2 2" />
+            <XAxis dataKey="code" />
             <YAxis />
             <Tooltip />
             <Legend />

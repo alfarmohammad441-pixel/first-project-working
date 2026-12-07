@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Sidebar from "./sidebar";
 import Navbar from "./navbar";
 
@@ -9,6 +9,25 @@ const Layout = () => {
   const [DarkPage, setDarkPage] = useState(
     () => localStorage.getItem("page-theme") === "dark"
   );
+  const [isSidebarOpen, setIsSidebarOpen] = useState(
+    () => window.matchMedia("(min-width: 901px)").matches
+  );
+
+  useEffect(() => {
+    const desktopQuery = window.matchMedia("(min-width: 901px)");
+    const handleViewportChange = (event) => {
+      setIsSidebarOpen(event.matches);
+    };
+
+    desktopQuery.addEventListener("change", handleViewportChange);
+    return () => desktopQuery.removeEventListener("change", handleViewportChange);
+  }, []);
+
+  function closeSidebarOnMobileNavigation() {
+    if (window.innerWidth <= 900) {
+      setIsSidebarOpen(false);
+    }
+  }
 
   function togglePageTheme() {
     setDarkPage((current) => {
@@ -23,8 +42,21 @@ const Layout = () => {
       <Navbar
         DarkPage={DarkPage}
         onToggleTheme={togglePageTheme}
+        isSidebarOpen={isSidebarOpen}
+        onToggleSidebar={() => setIsSidebarOpen((isOpen) => !isOpen)}
       />
-      <Sidebar />
+      {isSidebarOpen && (
+        <button
+          className="sidebar-backdrop"
+          type="button"
+          aria-label="Close menu"
+          onClick={() => setIsSidebarOpen(false)}
+        />
+      )}
+      <Sidebar
+        isOpen={isSidebarOpen}
+        onNavigate={closeSidebarOnMobileNavigation}
+      />
       <main className="main-content">
         <Outlet />
       </main>

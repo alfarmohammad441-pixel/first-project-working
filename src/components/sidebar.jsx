@@ -11,7 +11,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 
 import "./sidebar.css";
 
-function Sidebar() {
+function Sidebar({ isOpen, onNavigate }) {
   const navigate = useNavigate();
 
   function handleLogout() {
@@ -20,7 +20,10 @@ function Sidebar() {
   }
 
   return (
-    <aside className="sidebar">
+    <aside
+      id="app-sidebar"
+      className={`sidebar${isOpen ? " open" : ""}`}
+    >
 
       <div className="sidebar-logo">
         <div className="logo-icon">🎓</div>
@@ -33,30 +36,30 @@ function Sidebar() {
       <nav className="sidebar-menu">
         <p className="menu-title">MAIN</p>
 
-        <NavLink to="/dashboard" className="sidebar-link">
+        <NavLink to="/dashboard" className="sidebar-link" onClick={onNavigate}>
           <LayoutDashboard size={19} />
           <span>Dashboard</span>
         </NavLink>
 
         <p className="menu-title">ACADEMIC</p>
 
-        <NavLink to="/students" className="sidebar-link">
+        <NavLink to="/students" className="sidebar-link" onClick={onNavigate}>
           <Users size={19} />
           <span>Students</span>
         
         </NavLink>
 
-        <NavLink to="/subjects" className="sidebar-link">
+        <NavLink to="/subjects" className="sidebar-link" onClick={onNavigate}>
           <BookOpen size={19} />
           <span>Subjects</span>
         </NavLink>
 
-        <NavLink to="/exams" className="sidebar-link">
+        <NavLink to="/exams" className="sidebar-link" onClick={onNavigate}>
           <CalendarDays size={19} />
           <span>Exams</span>
         </NavLink>
 
-        <NavLink to="/payments" className="sidebar-link">
+        <NavLink to="/payments" className="sidebar-link" onClick={onNavigate}>
           <CreditCard size={19} />
           <span>Payments</span>
         </NavLink>

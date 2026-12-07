@@ -14,7 +14,7 @@ import axios from "axios";
 export default function Student() {
   const navigate = useNavigate();
   const [student, setstudent] = useState([]);
-  const [searchTerm, setSearchTerm] = useState("");
+  const [search, setSearch] = useState("");
   const backendURL2 = process.env.REACT_APP_API_backendURL2;
 
   useEffect(() => {
@@ -38,15 +38,13 @@ export default function Student() {
   }
 
   const filteredStudents = student.filter((studenttable) =>
-    Object.values(studenttable).some((value) =>
-      String(value ?? "").toLowerCase().includes(searchTerm.toLowerCase()),
-    ),
+    String(studenttable.name ?? "").toLowerCase().includes(search.toLowerCase())
   );
 
   return (
     <>
       <div className="table">
-        <h1>Student</h1>{" "}
+        <h1>Student</h1>
         <button className="add-student-button" onClick={handleAdd}>
           {" "}
           +Add subject
@@ -57,8 +55,8 @@ export default function Student() {
           <input
             type="text"
             placeholder="Search..."
-            value={searchTerm}
-            onChange={(event) => setSearchTerm(event.target.value)}
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
           />
         </div>
         <button className="studentbutton">filter</button>

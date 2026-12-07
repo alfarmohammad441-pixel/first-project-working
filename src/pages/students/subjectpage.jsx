@@ -11,6 +11,7 @@ import { Search } from "lucide-react";
 import axios from "axios";
 
 export default function Subject() {
+  const [searchsubject, setSearchsubject] = useState("");
   const [subject, setsubject] = useState([]);
   const backendURL = process.env.REACT_APP_API_backendURL;
   useEffect(() => {
@@ -24,6 +25,12 @@ export default function Subject() {
         console.error("Error:", error);
       });
   });
+const filteredSubjects = subject.filter((studentsubject) =>
+  String(studentsubject.name ?? "")
+    .toLowerCase()
+    .includes(searchsubject.toLowerCase())
+);
+
   return (
     <>
       <div className="table">
@@ -32,7 +39,12 @@ export default function Subject() {
         <TableContainer component={Paper}></TableContainer>
         <div className="search">
           <Search size={30} />
-          <input type="text" placeholder="Search..." />
+          <input
+            type="text"
+            placeholder="Search..."
+            value={searchsubject}
+            onChange={(event) => setSearchsubject(event.target.value)}
+          />
         </div>
         <button className="studentbutton">filter</button>
         <div className="student">
@@ -48,7 +60,7 @@ export default function Subject() {
             </TableHead>
 
             <TableBody>
-              {subject.map((subjecttable) => (
+              {filteredSubjects.map((subjecttable) => (
                 <TableRow key={subjecttable.ID}>
                   <TableCell>{subjecttable.ID}</TableCell>
                   <TableCell>{subjecttable.name}</TableCell>
