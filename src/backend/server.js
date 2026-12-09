@@ -9,6 +9,10 @@ const ACCESS_DB =
   process.env.ACCESS_DB || "C:/Users/User/Desktop/system desgin.accdb";
 const connectionString = `Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=${ACCESS_DB};`;
 
+function sqlString(value) {
+  return `'${value.replace(/'/g, "''")}'`;
+}
+
 async function query(sql, params = []) {
   const connection = await odbc.connect(connectionString);
   try {
@@ -52,6 +56,127 @@ app.get("/subjecttable", async (_, res) => {
   }
 });
 
+app.post("/subjecttable", async (req, res) => {
+  const { name, code, credithours, coordId, specializationId } = req.body ?? {};
+  const hours = Number(credithours);
+  const coordinatorId = Number(coordId);
+  const specId = Number(specializationId);
+
+  if (
+    typeof name !== "string" ||
+    !name.trim() ||
+    typeof code !== "string" ||
+    !code.trim() ||
+    !Number.isFinite(hours) ||
+    hours <= 0 ||
+    !Number.isInteger(coordinatorId) ||
+    coordinatorId <= 0 ||
+    !Number.isInteger(specId) ||
+    specId <= 0
+  ) {
+    return res.status(400).json({ error: "Invalid subject details" });
+  }
+
+  let connection;
+  let transactionStarted = false;
+  try {
+    connection = await odbc.connect(connectionString);
+    await connection.beginTransaction();
+    transactionStarted = true;
+
+    await connection.query(
+      `INSERT INTO subjecttable ([name], [code], credithours) VALUES (${sqlString(
+        name.trim(),
+      )}, ${sqlString(code.trim())}, ${hours})`,
+    );
+    const insertedRows = await connection.query("SELECT @@IDENTITY AS ID");
+    const subjectId = Number(insertedRows[0]?.ID);
+    if (!Number.isInteger(subjectId) || subjectId <= 0) {
+      throw new Error("Could not retrieve the new subject ID");
+    }
+
+    await connection.query(
+      `INSERT INTO subjectcoordspecal (subid, coorid, speid) VALUES (${subjectId}, ${coordinatorId}, ${specId})`,
+    );
+    await connection.commit();
+    transactionStarted = false;
+
+    return res.status(201).json({
+      ID: subjectId,
+      name: name.trim(),
+      code: code.trim(),
+      credithours: hours,
+    });
+  } catch (e) {
+    if (transactionStarted) {
+      try {
+        await connection.rollback();
+      } catch (rollbackError) {
+        console.error("Error rolling back subject creation:", rollbackError);
+      }
+    }
+    console.error("Error creating subject:", e);
+    return res.status(500).json({ error: e.message });
+  } finally {
+    if (connection) {
+      await connection.close();
+    }
+  }
+});
+
+app.post("/paymenttable", async (req, res) => {
+  const { type, studentId, amount, subjectId, status } = req.body ?? {};
+  const paymentAmount = Number(amount);
+  const stuid = Number(studentId);
+  const subid = Number(subjectId);
+
+  if (
+    typeof type !== "string" ||
+    !type.trim() ||
+    typeof status !== "string" ||
+    !status.trim() ||
+    !Number.isFinite(paymentAmount) ||
+    paymentAmount <= 0 ||
+    !Number.isInteger(stuid) ||
+    stuid <= 0 ||
+    !Number.isInteger(subid) ||
+    subid <= 0
+  ) {
+    return res.status(400).json({ error: "Invalid payment details" });
+  }
+
+  let connection;
+  try {
+    connection = await odbc.connect(connectionString);
+    await connection.query(
+      `INSERT INTO paymenttable ([type], stuid, amount, subid, status) VALUES (${sqlString(
+        type.trim(),
+      )}, ${stuid}, ${paymentAmount}, ${subid}, ${sqlString(status.trim())})`,
+    );
+    const insertedRows = await connection.query("SELECT @@IDENTITY AS ID");
+    const paymentId = Number(insertedRows[0]?.ID);
+    if (!Number.isInteger(paymentId) || paymentId <= 0) {
+      throw new Error("Could not retrieve the new payment ID");
+    }
+
+    return res.status(201).json({
+      ID: paymentId,
+      type: type.trim(),
+      studentId: stuid,
+      amount: paymentAmount,
+      subjectId: subid,
+      status: status.trim(),
+    });
+  } catch (e) {
+    console.error("Error creating payment:", e);
+    return res.status(500).json({ error: e.message });
+  } finally {
+    if (connection) {
+      await connection.close();
+    }
+  }
+});
+
 app.get("/enrollmentstable", async (_, res) => {
   try {
     res.json(await query("SELECT * FROM enrollmentstable"));
@@ -79,6 +204,14 @@ app.get("/studentpayment", async (_, res) => {
 app.get("/specializationtable", async (_, res) => {
   try {
     res.json(await query("SELECT * FROM specializationtable"));
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+app.get("/coordtable", async (_, res) => {
+  try {
+    res.json(await query("SELECT ID, name FROM coordtable"));
   } catch (e) {
     res.status(500).json({ error: e.message });
   }
@@ -219,6 +352,28 @@ app.get("/studentspecalization", async (_, res) => {
     res.status(500).json({ error: e.message });
   }
 });
+app.get("/coordsubjectspecal", async (_, res) => {
+  try {
+    const coordsubjectspecial = await query(
+      "SELECT subjecttable.name AS subjectname, coordtable.name AS coordname, subjecttable.credithours, subjecttable.code, specializationtable.name AS specalname FROM specializationtable INNER JOIN (subjecttable INNER JOIN (coordtable INNER JOIN subjectcoordspecal ON coordtable.ID = subjectcoordspecal.coorid) ON subjecttable.ID = subjectcoordspecal.subid) ON specializationtable.ID = subjectcoordspecal.speid"
+    );
+    res.json(coordsubjectspecial);
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+app.get("/subjectpayment", async (_, res) => {
+  try {
+    const subjectpayment = await query(
+      "SELECT paymenttable.type, studenttable.name AS studentname, paymenttable.amount, subjecttable.name AS subjectname, paymenttable.status FROM subjecttable INNER JOIN (studenttable INNER JOIN paymenttable ON studenttable.ID = paymenttable.stuid) ON subjecttable.ID = paymenttable.subid"
+    );
+    res.json(subjectpayment);
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+
 const PORT = process.env.PORT || 3200;
 
 app.listen(PORT, () => {
