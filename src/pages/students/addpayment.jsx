@@ -13,6 +13,7 @@ export default function AddPayment() {
   const [loadingOptions, setLoadingOptions] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [totalpaid, settotalpaid] = useState("");
   const [success, setSuccess] = useState("");
   const paymentsApiUrl = process.env.REACT_APP_API_backendURL3;
   const apiBaseUrl = paymentsApiUrl?.replace(/\/studentpayment\/?$/, "");
@@ -177,6 +178,16 @@ export default function AddPayment() {
               </option>
             ))}
           </select>
+        </div>
+        <div className="add-subject-row">
+          <label>Total Paid</label>
+          <br />
+          <input
+            type="number"
+            placeholder="Total paid"
+            value={totalpaid}
+            onChange={(e) => settotalpaid(e.target.value)}
+          />
         </div>
 
         {error && <p role="alert">{error}</p>}

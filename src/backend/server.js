@@ -365,7 +365,7 @@ app.get("/coordsubjectspecal", async (_, res) => {
 app.get("/subjectpayment", async (_, res) => {
   try {
     const subjectpayment = await query(
-      "SELECT paymenttable.type, studenttable.name AS studentname, paymenttable.amount, subjecttable.name AS subjectname, paymenttable.status FROM subjecttable INNER JOIN (studenttable INNER JOIN paymenttable ON studenttable.ID = paymenttable.stuid) ON subjecttable.ID = paymenttable.subid"
+      "SELECT paymenttable.type, studenttable.name AS studentname, paymenttable.amount, subjecttable.name AS subjectname, paymenttable.status, subjecttable.ID, paymenttable.totalpaid FROM subjecttable INNER JOIN (studenttable INNER JOIN paymenttable ON studenttable.ID = paymenttable.stuid) ON subjecttable.ID = paymenttable.subid"
     );
     res.json(subjectpayment);
   } catch (e) {

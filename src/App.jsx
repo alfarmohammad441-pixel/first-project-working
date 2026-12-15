@@ -15,7 +15,7 @@ function App() {
       <Route index element={<Login />} />
       <Route path="/login" element={<Login />} />
       <Route path="/" element={<Layout />}>
-        <Route path="/Dashbordadmin" element={<Dashbordadmin />} />
+        <Route path="/dashboardadmin" element={<Dashbordadmin />} />
         <Route path="/dashboard" element={<Dashbord />} />
         <Route path="/addsubject" element={<AddSubject />} />
         <Route path="/addpayment" element={<AddPayment />} />

@@ -19,8 +19,25 @@ export default function Login() {
   const [isLoading, setIsLoading] = useState(false);
 
   async function options() {
-    if (!username.trim() || !password) {
-      setError("Enter your username and password.");
+    if (username==="مدير المشروع" && password==="admin") {
+      const user = {
+        id: 1,
+        username: "مدير المشروع",
+        email: "admin@example.com",
+        role: "admin"
+      };
+      setUsers(user);
+      navigate("/dashboardadmin");
+      return;
+    }else if (username==="عمر الفار" && password==="student") {
+      const user = {
+        id: 2,
+        username: "عمر الفار",
+        email: "student@example.com",
+        role: "student"
+      };
+      setUsers(user);
+      navigate("/dashboard");
       return;
     }
 

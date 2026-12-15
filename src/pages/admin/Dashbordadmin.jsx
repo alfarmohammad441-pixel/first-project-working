@@ -1,10 +1,11 @@
-
-
-export default function Dashbordadmin() {
+import React from "react";
+import "./Dashboardadmin.css";
+export default function Dashboardadmin() {
   return (
-    <div className="table">
-      <h1>Welcome to admin dashboard</h1>
-    </div>
+    <div className="dashboard-admin">
+      <p className="welcome">Welcome to admin dashboard</p>
+      
+      </div>
   );
 }
 
