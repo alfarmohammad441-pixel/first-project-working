@@ -1,4 +1,4 @@
-﻿import { useContext, useState } from "react";
+import { useContext, useState } from "react";
 
 import { GraduationCap, Mail, Lock, Eye, EyeOff} from "lucide-react";
 import "./style.css";

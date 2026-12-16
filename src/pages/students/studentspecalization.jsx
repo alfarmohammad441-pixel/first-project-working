@@ -13,7 +13,6 @@ import { useState, useEffect } from "react";
 
 export default function StudentSpecialization() {
   const [data, setData] = useState([]);
-  const [error, setError] = useState(null);
   const backendURL14 = process.env.REACT_APP_API_backendURL14;
 
   useEffect(() => {
@@ -34,7 +33,6 @@ export default function StudentSpecialization() {
         setData(result);
       } catch (err) {
         console.error("Fetch error:", err);
-        setError(err.message);
       }
     };
 

@@ -9,20 +9,22 @@ import Dashbordadmin from "./pages/admin/Dashbordadmin.jsx";
 import Layout from "./components/layout";
 import AddSubject from "./pages/students/addsubject.jsx";
 import AddPayment from "./pages/students/addpayment.jsx";
+import ProtectedRoute from "./components/ProtectedRoute";
+
 function App() {
   return (
     <Routes>
       <Route index element={<Login />} />
       <Route path="/login" element={<Login />} />
       <Route path="/" element={<Layout />}>
-        <Route path="/dashboardadmin" element={<Dashbordadmin />} />
-        <Route path="/dashboard" element={<Dashbord />} />
-        <Route path="/addsubject" element={<AddSubject />} />
-        <Route path="/addpayment" element={<AddPayment />} />
-        <Route path="/students" element={<Studentpage />} />
-        <Route path="/subjects" element={<Subjectpage />} />
-        <Route path="/exams" element={<Exams />} />
-        <Route path="/payments" element={<Paymentpage />} />
+        <Route path="dashboardadmin" element={<ProtectedRoute roles={["admin"]}><Dashbordadmin /></ProtectedRoute>} />
+        <Route path="dashboard" element={<ProtectedRoute roles={["student"]}><Dashbord /></ProtectedRoute>} />
+        <Route path="addsubject" element={<ProtectedRoute roles={["student"]}><AddSubject /></ProtectedRoute>} />
+        <Route path="addpayment" element={<ProtectedRoute roles={["student"]}><AddPayment /></ProtectedRoute>} />
+        <Route path="students" element={<ProtectedRoute roles={["student"]}><Studentpage /></ProtectedRoute>} />
+        <Route path="subjects" element={<ProtectedRoute roles={["student"]}><Subjectpage /></ProtectedRoute>} />
+        <Route path="exams" element={<ProtectedRoute roles={["student"]}><Exams /></ProtectedRoute>} />
+        <Route path="payments" element={<ProtectedRoute roles={["student"]}><Paymentpage /></ProtectedRoute>} />
       </Route>
     </Routes>
   );

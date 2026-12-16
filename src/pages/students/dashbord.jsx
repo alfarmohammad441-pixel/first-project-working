@@ -21,11 +21,7 @@ import StudentSpecialization from "./studentspecalization";
 export default function Dashbord() {
 
   const [activeexams, setactiveexams] = useState([]);
-  const [ActiveExamsLoading,setActiveExamsLoading] = useState(true);
-  const [activeExamsError, setActiveExamsError] = useState(false);
   const [statuspayment, setstatuspayment] = useState([]);
-  const [statusPaymentLoading, setStatusPaymentLoading] = useState(true);
-  const [statusPaymentError, setStatusPaymentError] = useState(false);
   const [totalStudent, setTotalStudent] = useState(null);
   const [totalSubject, setTotalSubject] = useState(null);
   const [totalpayment, setTotalpayment] = useState(null);
@@ -45,8 +41,6 @@ export default function Dashbord() {
   useEffect(() => {
     if (!backendURL12) {
       console.warn("Missing status payment API URL configuration");
-      setStatusPaymentError(true);
-      setStatusPaymentLoading(false);
       return;
     }
 
@@ -55,25 +49,19 @@ export default function Dashbord() {
       .then(({ data }) => {
         if (!Array.isArray(data)) {
           console.error("Status payment API returned an invalid response:", data);
-          setStatusPaymentError(true);
           return;
         }
-        setStatusPaymentError(false);
         setstatuspayment(data);
       })
       .catch((error) => {
         console.error("Status payment API error:", error);
-        setStatusPaymentError(true);
       })
-      .finally(() => setStatusPaymentLoading(false));
   }, [backendURL12]);
 
 
   useEffect(() => {
     if (!backendURL13) {
       console.warn("Missing active exams API URL configuration");
-      setActiveExamsError(true);
-      setActiveExamsLoading(false);
       return;
     }
 
@@ -82,17 +70,13 @@ export default function Dashbord() {
       .then(({ data }) => {
         if (!Array.isArray(data)) {
           console.error("Active exams API returned an invalid response:", data);
-          setActiveExamsError(true);
           return;
         }
-        setActiveExamsError(false);
         setactiveexams(data);
       })
       .catch((error) => {
         console.error("Active exams API error:", error);
-        setActiveExamsError(true);
       })
-      .finally(() => setActiveExamsLoading(false));
   }, [backendURL13]);
 
   useEffect(() => {

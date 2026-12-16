@@ -1,14 +1,17 @@
 import { useContext } from "react";
 import { Navigate } from "react-router-dom";
-import Authprovider from "../context/Authcontext";
+import { Authcontext } from "../context/Authcontext";
 
-export default function ProtectedRoute({ children }) {
-  const {Users} = useContext(Authprovider);
-  console.log("login");
-  
-  if (Users){
-    return children
-  }else{
-    <Navigate to="/login"/>
+const ProtectedRoute = ({ children, roles }) => {
+  const { role, authenticated } = useContext(Authcontext);
+
+  if (!authenticated) {
+    return <Navigate to="/login" replace />;
   }
-}
+  if (!roles.includes(role)) {
+    return <Navigate to="/dashboardadmin" replace />;
+  }
+  return children;
+};
+
+export default ProtectedRoute;

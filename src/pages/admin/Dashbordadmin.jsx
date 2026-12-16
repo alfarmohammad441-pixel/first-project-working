@@ -1,4 +1,3 @@
-import React from "react";
 import "./Dashboardadmin.css";
 export default function Dashboardadmin() {
   return (
