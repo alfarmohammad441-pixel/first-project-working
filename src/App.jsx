@@ -10,6 +10,7 @@ import Layout from "./components/layout";
 import AddSubject from "./pages/students/addsubject.jsx";
 import AddPayment from "./pages/students/addpayment.jsx";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Enrollments from "./pages/admin/enrollments.jsx";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/" element={<Layout />}>
         <Route path="dashboardadmin" element={<ProtectedRoute roles={["admin"]}><Dashbordadmin /></ProtectedRoute>} />
+        <Route path="enrollments" element={<ProtectedRoute roles={["admin"]}><Enrollments /></ProtectedRoute>} />
         <Route path="dashboard" element={<ProtectedRoute roles={["student"]}><Dashbord /></ProtectedRoute>} />
         <Route path="addsubject" element={<ProtectedRoute roles={["student"]}><AddSubject /></ProtectedRoute>} />
         <Route path="addpayment" element={<ProtectedRoute roles={["student"]}><AddPayment /></ProtectedRoute>} />
