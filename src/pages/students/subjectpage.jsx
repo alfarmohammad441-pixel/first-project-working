@@ -49,7 +49,7 @@ const filteredSubjects = subject.filter((studentsubject) =>
         <button className="studentbutton">filter</button>
         <div className="student">
           <Table className="student-table">
-            <TableHead>
+            <TableHead className="student-head">
               <TableRow>
                 <TableCell>ID</TableCell>
                 <TableCell>name</TableCell>

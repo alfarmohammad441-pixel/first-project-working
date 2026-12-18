@@ -50,8 +50,8 @@ export default function Paymentpage() {
         </div>
         <button className="studentbutton">update</button>
         <div className="student">
-          <Table className="student-table">
-            <TableHead>
+          <Table>
+            <TableHead className="student-head">
               <TableRow>
                 <TableCell>ID</TableCell>
                 <TableCell align="right">name</TableCell>

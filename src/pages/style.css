@@ -1,5 +1,6 @@
 * {
   box-sizing: border-box;
+  
 }
 
 .login-page {
@@ -7,7 +8,7 @@
   display: grid;
   grid-template-columns: 50% 50%;
   overflow: hidden;
-  background: #fff;
+  background: #444;
 }
 
 .login-left {
@@ -19,9 +20,9 @@
   overflow: hidden;
   color: #fff;
   background:
-    radial-gradient(circle at 90% 16%, rgba(255, 255, 255, 0.08) 0 17%, transparent 17.1%),
-    radial-gradient(circle at 0% 100%, rgba(255, 255, 255, 0.06) 0 17%, transparent 17.1%),
-    linear-gradient(145deg, #26090b 0%, #3f1518 52%, #bf6267 100%);
+    radial-gradient(circle at 90% 16%, rgba(255, 255, 255, 0.27) 0 17%, transparent 17.1%),
+    radial-gradient(circle at 0% 100%, rgba(255, 255, 255, 0.181) 0 17%, transparent 17.1%),
+    linear-gradient(145deg, #21c5ee 0%, #27cccc 52%, #62b9bf 100%);
 }
 
 .login-left::before,
@@ -83,7 +84,7 @@
   margin: 0 auto 22px;
   border-radius: 17px;
   color: #fff;
-  background: linear-gradient(145deg, #551c1f, #d5787d);
+  background:  linear-gradient(145deg, #21c5ee 0%, #27cccc 52%, #62b9bf 100%);
   box-shadow: 0 8px 18px rgba(93, 27, 30, 0.18);
 }
 
@@ -198,9 +199,9 @@
   gap: 9px;
   border: none;
   border-radius: 13px;
-  color: #fff;
-  background: linear-gradient(90deg, #421719 0%, #df8387 100%);
-  box-shadow: 5px 15px 10px rgba(0, 0, 0, 0.8);
+  color: #111;
+background: linear-gradient(145deg, #21c5ee 0%, #27cccc 52%, #62b9bf 100%);
+  box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.5);
   font: inherit;
   font-weight: 700;
   margin-top: 30px;

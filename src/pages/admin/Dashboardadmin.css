@@ -12,3 +12,11 @@
   min-height: calc(100vh - 72px);
 
 }
+
+#student-head{
+ background: linear-gradient(145deg, #21c5ee 0%, #27cccc 52%, #62b9bf 100%);
+    color: auto;
+    font-size: large;
+    font-weight: 700;
+      
+}

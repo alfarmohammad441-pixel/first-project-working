@@ -4,41 +4,57 @@ import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
-import { Search } from "lucide-react";
+import axios from "axios";
+import { useState,useEffect } from "react";
 import React from "react";
-
 export default function Enrollments() {
+  const [studentenrollments,setstudentenrollments]=useState([])
+   const backendURL17 = process.env.REACT_APP_API_backendURL17;
+
+     useEffect(() => {
+    if (!backendURL17) {
+      console.warn("Missing student API URL configuration");
+      return;
+    }
+
+    axios
+      .get(backendURL17, { timeout: 10000 })
+      .then(({ data }) => {
+        setstudentenrollments(Array.isArray(data) ? data : []);
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+      });
+  }, [backendURL17]);
   return (
     <>
       <div className="table">
-        <h1>enrollments</h1>
+        <h1>Enrollments</h1>
         <button className="add-student-button">+Add student</button>
-        <TableContainer>
-          <div className="student">
-            <Table className="student-table">
-              <TableHead>
-                <TableRow>
-                  <TableCell>name</TableCell>
-                  <TableCell>email</TableCell>
-                  <TableCell>specalization</TableCell>
-                  <TableCell>code</TableCell>
-                </TableRow>
-              </TableHead>
+        <TableContainer />
+        <div className="student">
+          <Table className="student-table">
+            <TableHead id="student-head">
+              <TableRow>
+                <TableCell align="right">name</TableCell>
+                <TableCell align="right">email</TableCell>
+                <TableCell align="center">specalization</TableCell>
+                <TableCell align="center">code</TableCell>
+              </TableRow>
+            </TableHead>
 
-              <TableBody>
-                {(studentenrollment) => (
-                  <TableRow>
-                    <TableCell></TableCell>
-                    <TableCell></TableCell>
-                    <TableCell></TableCell>
-                    <TableCell></TableCell>
-                    <TableCell></TableCell>
-                  </TableRow>
-                )}
-              </TableBody>
-            </Table>
-          </div>
-        </TableContainer>
+            <TableBody>
+              {studentenrollments.map((studentenrollments) => (
+                <TableRow>
+                  <TableCell align="right">{studentenrollments.name}</TableCell>
+                  <TableCell align="right">{studentenrollments.email}</TableCell>
+                  <TableCell align="center">{studentenrollments.specalization}</TableCell>
+                  <TableCell align="center">{studentenrollments.code}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       </div>
     </>
   );

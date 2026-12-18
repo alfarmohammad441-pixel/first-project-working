@@ -373,6 +373,13 @@ app.get("/subjectpayment", async (_, res) => {
   }
 });
 
+app.get("/studentenrollments", async (_, res) => {
+  try {
+    res.json(await query("SELECT studenttable.name, specializationtable.name AS specalization, studenttable.email, specializationtable.code FROM specializationtable INNER JOIN studenttable ON specializationtable.ID = studenttable.speid"));
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
 
 const PORT = process.env.PORT || 3200;
 

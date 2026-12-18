@@ -50,32 +50,32 @@ export default function Exams() {
         <button className="studentbutton">filter</button>
         <div className="student">
           <Table>
-            <TableHead className="student-table">
+            <TableHead className="student-head">
               <TableRow>
-                <TableCell>ID</TableCell>
-                <TableCell>name</TableCell>
-                <TableCell>subjectname</TableCell>
-                <TableCell>email</TableCell>
-                <TableCell>code</TableCell>
-                <TableCell>Date</TableCell>
-                <TableCell>starttime</TableCell>
-                <TableCell>endtime</TableCell>
-                <TableCell>status</TableCell>
+                <TableCell align="right">ID</TableCell>
+                <TableCell align="right">name</TableCell>
+                <TableCell align="right">subjectname</TableCell>
+                <TableCell align="right">email</TableCell>
+                <TableCell align="right">code</TableCell>
+                <TableCell align="right">Date</TableCell>
+                <TableCell align="right">starttime</TableCell>
+                <TableCell align="right">endtime</TableCell>
+                <TableCell align="right">status</TableCell>
               </TableRow>
             </TableHead>
              
             <TableBody>
               {filteredExams.map((studentexams) => (
                 <TableRow key={studentexams.ID}>
-                  <TableCell>{studentexams.ID}</TableCell>
-                  <TableCell>{studentexams.name}</TableCell>
-                  <TableCell>{studentexams.subjectname}</TableCell>
-                  <TableCell>{studentexams.email}</TableCell>
-                  <TableCell>{studentexams.code}</TableCell>
-                  <TableCell>{studentexams.Date}</TableCell>
-                  <TableCell>{studentexams.starttime}</TableCell>
-                  <TableCell>{studentexams.endtime}</TableCell>
-                  <TableCell>{studentexams.status}</TableCell>
+                  <TableCell align="right">{studentexams.ID}</TableCell>
+                  <TableCell align="right">{studentexams.name}</TableCell>
+                  <TableCell align="right">{studentexams.subjectname}</TableCell>
+                  <TableCell align="right">{studentexams.email}</TableCell>
+                  <TableCell align="right">{studentexams.code}</TableCell>
+                  <TableCell align="right">{studentexams.Date}</TableCell>
+                  <TableCell align="right">{studentexams.starttime}</TableCell>
+                  <TableCell align="right">{studentexams.endtime}</TableCell>
+                  <TableCell align="right">{studentexams.status}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

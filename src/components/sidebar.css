@@ -1,12 +1,12 @@
 .sidebar {
-  background: linear-gradient(180deg, #26090b 0%, #471b1e 58%, #61393b 100%);
-  color: #fff;
+   background: linear-gradient(145deg, #21c5ee 0%, #27cccc 52%, #62b9bf 100%);
+  color: #000;
   box-sizing: border-box;
-  width: 240px;
+  width: 220px;
   height: 100vh;
   padding: 30px 20px;
   position: fixed;
-  z-index: 40;
+
   inset: 0 auto 0 0;
   display: flex;
   flex-direction: column;
@@ -24,15 +24,15 @@
   margin-bottom: 32px;
 }
 .logo-icon {
-  font-size: 26px;
+  font-size: 20px;
 }
 .sidebar-logo h2 {
   margin: 0;
   font-size: 20px;
 }
 .sidebar-logo span {
-  color: #eadadb;
-  font-size: 11px;
+  color: #070707;
+  font-size: 12px;
 }
 .sidebar-menu {
   display: flex;
@@ -41,7 +41,7 @@
 }
 .menu-title {
   margin: 12px 10px 4px;
-  color: #c5afb0;
+  color: #946dd3;
   font-size: 11px;
   letter-spacing: 0.08em;
 }
@@ -49,15 +49,16 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 11px 12px;
+  padding: 14px 15px;
   border-radius: 7px;
-  color: #eadadb;
+  color: #000000;
+  font-weight: bold;
   text-decoration: none;
 }
 .sidebar-link:hover,
 .sidebar-link.active {
   background: rgba(255, 255, 255, 0.14);
-  color: #fff;
+  color: #000;
 }
 .sidebar-bottom {
   margin-top: auto;
@@ -72,14 +73,15 @@
   border: 1px solid transparent;
   border-radius: 7px;
   background: transparent;
-  color: #eadadb;
+  color: #000000;
   cursor: pointer;
+  font-weight: bold;
   text-align: left;
 }
 .logout-button:hover {
   border-color: rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  color: #000;
 }
 
 @media (max-width: 900px) {
