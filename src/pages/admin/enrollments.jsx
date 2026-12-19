@@ -5,13 +5,13 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import axios from "axios";
-import { useState,useEffect } from "react";
-import React from "react";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
 export default function Enrollments() {
-  const [studentenrollments,setstudentenrollments]=useState([])
-   const backendURL17 = process.env.REACT_APP_API_backendURL17;
-
-     useEffect(() => {
+  const [studentenrollments, setstudentenrollments] = useState([]);
+  const backendURL17 = process.env.REACT_APP_API_backendURL17;
+  const navigate = useNavigate();
+  useEffect(() => {
     if (!backendURL17) {
       console.warn("Missing student API URL configuration");
       return;
@@ -26,11 +26,17 @@ export default function Enrollments() {
         console.error("Error:", error);
       });
   }, [backendURL17]);
+
+  function handleaddstudent() {
+    navigate("/addstudent");
+  }
   return (
     <>
       <div className="table">
         <h1>Enrollments</h1>
-        <button className="add-student-button">+Add student</button>
+        <button className="add-student-button" onClick={handleaddstudent}>
+          +Add student
+        </button>
         <TableContainer />
         <div className="student">
           <Table className="student-table">
@@ -47,9 +53,15 @@ export default function Enrollments() {
               {studentenrollments.map((studentenrollments) => (
                 <TableRow>
                   <TableCell align="right">{studentenrollments.name}</TableCell>
-                  <TableCell align="right">{studentenrollments.email}</TableCell>
-                  <TableCell align="center">{studentenrollments.specalization}</TableCell>
-                  <TableCell align="center">{studentenrollments.code}</TableCell>
+                  <TableCell align="right">
+                    {studentenrollments.email}
+                  </TableCell>
+                  <TableCell align="center">
+                    {studentenrollments.specalization}
+                  </TableCell>
+                  <TableCell align="center">
+                    {studentenrollments.code}
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>

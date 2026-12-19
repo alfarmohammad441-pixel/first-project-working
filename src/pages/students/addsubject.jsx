@@ -116,8 +116,8 @@ export default function AddSubject() {
 
   return (
     <div className="add-subject">
-      <h1 className="add-subject-title">add subject</h1>
-      <h3 className="add-subject-subtitle">fill the form to add subject</h3>
+      <h1>add subject</h1>
+      <h3>fill the form to add subject</h3>
       <div className="add-subject-container">
         <div className="add-subject-row">
           <label>Subject Name</label>
