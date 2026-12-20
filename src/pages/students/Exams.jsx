@@ -37,14 +37,8 @@ export default function Exams() {
     .includes(searchexams.toLowerCase())    
   );
   function handleaddexams() {
-    if (role === "admin") {
       navigate("/addexams");
-    } else {
-      alert("عذراً صلاحياتك لا تسمح بفتح هذه الواجهة");
-    }
   }
-    
-
   return (
     <>
       <div className="table">

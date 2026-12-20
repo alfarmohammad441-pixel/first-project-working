@@ -381,6 +381,14 @@ app.get("/studentenrollments", async (_, res) => {
   }
 });
 
+app.get("/specalization", async (_, res) => {
+  try {
+    res.json(await query("SELECT * FROM specializationtable"));
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
 const PORT = process.env.PORT || 3200;
 
 app.listen(PORT, () => {

@@ -13,6 +13,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Enrollments from "./pages/admin/enrollments.jsx";
 import AddStudent from "./pages/admin/addstudent.jsx";
 import AddExams from "./pages/admin/addexams.jsx";
+import SpecalizationPage from "./pages/admin/specalizationpage.jsx";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
       <Route path="/" element={<Layout />}>
         <Route path="dashboardadmin" element={<ProtectedRoute roles={["admin"]}><Dashbordadmin /></ProtectedRoute>} />
         <Route path="addexams" element={<ProtectedRoute roles={["admin"]}><AddExams/></ProtectedRoute>} />
+        <Route path="specalization" element={<ProtectedRoute roles={["admin"]}><SpecalizationPage/></ProtectedRoute>} />
         <Route path="addstudent"element={<ProtectedRoute roles={["admin"]}><AddStudent/></ProtectedRoute>}/>
         <Route path="enrollments" element={<ProtectedRoute roles={["admin"]}><Enrollments /></ProtectedRoute>} />
         <Route path="dashboard" element={<ProtectedRoute roles={["student"]}><Dashbord /></ProtectedRoute>} />
