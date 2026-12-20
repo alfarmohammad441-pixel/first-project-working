@@ -200,7 +200,7 @@
   border: none;
   border-radius: 13px;
   color: #111;
-background: linear-gradient(145deg, #21c5ee 0%, #27cccc 52%, #62b9bf 100%);
+  background: linear-gradient(145deg, #21c5ee 0%, #27cccc 52%, #62b9bf 100%);
   box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.5);
   font: inherit;
   font-weight: 700;

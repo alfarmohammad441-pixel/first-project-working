@@ -64,24 +64,22 @@ export default function Student() {
           <Table className="student-table">
             <TableHead className="student-head">
               <TableRow>
-                <TableCell>ID</TableCell>
-                <TableCell >name</TableCell>
-                <TableCell >email</TableCell>
-                <TableCell >birthday</TableCell>
-                <TableCell >gender</TableCell>
+                <TableCell align="center">ID</TableCell>
+                <TableCell align="center"> student name</TableCell>
+                <TableCell align="center">student email</TableCell>
+                <TableCell align="center"> student birthday</TableCell>
+                <TableCell align="center">gender</TableCell>
               </TableRow>
             </TableHead>
 
             <TableBody>
               {filteredStudents.map((studenttable) => (
                 <TableRow key={studenttable.ID}>
-                  <TableCell >
-                    {studenttable.ID}
-                  </TableCell>
-                  <TableCell >{studenttable.name}</TableCell>
-                  <TableCell >{studenttable.email}</TableCell>
-                  <TableCell>{studenttable.birthday}</TableCell>
-                  <TableCell>{studenttable.gender}</TableCell>
+                  <TableCell align="center">{studenttable.ID}</TableCell>
+                  <TableCell align="center">{studenttable.name}</TableCell>
+                  <TableCell align="center">{studenttable.email}</TableCell>
+                  <TableCell align="center">{studenttable.birthday}</TableCell>
+                  <TableCell align="center">{studenttable.gender}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

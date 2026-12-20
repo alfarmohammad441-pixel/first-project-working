@@ -9,7 +9,7 @@ const ProtectedRoute = ({ children, roles }) => {
     return <Navigate to="/login" replace />;
   }
   if (!roles.includes(role)) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate replace />;
   }
   return children;
 };

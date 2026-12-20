@@ -53,26 +53,22 @@ export default function Paymentpage() {
           <Table>
             <TableHead className="student-head">
               <TableRow>
-                <TableCell>ID</TableCell>
-                <TableCell align="right">name</TableCell>
-                <TableCell align="right">totalpaid</TableCell>
-                <TableCell align="right">type</TableCell>
-                <TableCell align="right">Status</TableCell>
+                <TableCell align="center">ID</TableCell>
+                <TableCell align="center">student name</TableCell>
+                <TableCell align="center">totalpaid</TableCell>
+                <TableCell align="center"> payment type</TableCell>
+                <TableCell align="center">Status</TableCell>
               </TableRow>
             </TableHead>
 
             <TableBody>
               {filteredPayments.map((studentpayment) => (
                 <TableRow key={studentpayment.ID}>
-                  <TableCell >
-                    {studentpayment.ID}
-                  </TableCell>
-                  <TableCell align="right">{studentpayment.name}</TableCell>
-                  <TableCell align="right">
-                    {studentpayment.totalpaid}
-                  </TableCell>
-                  <TableCell align="right">{studentpayment.type}</TableCell>
-                  <TableCell align="right">{studentpayment.status}</TableCell>
+                  <TableCell align="center">{studentpayment.ID}</TableCell>
+                  <TableCell align="center">{studentpayment.name}</TableCell>
+                  <TableCell align="center">{studentpayment.totalpaid}</TableCell>
+                  <TableCell align="center">{studentpayment.type}</TableCell>
+                  <TableCell align="center">{studentpayment.status}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

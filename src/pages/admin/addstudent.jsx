@@ -1,72 +1,67 @@
-import React from 'react'
+import React from "react";
 
 export default function AddStudent() {
   return (
-  <div className="add-subject">
-      <h1>add subject</h1>
-      <h3>fill the form to add subject</h3>
+    <div className="add-subject">
+      <h1>add student</h1>
+      <h3>fill the form to add student</h3>
       <div className="add-subject-container">
         <div className="add-subject-row">
-          <label>Subject Name</label>
+          <label>Student Name</label>
           <br />
-          <input
-            aria-label="Subject name"
-            placeholder="subject name"
-          />
+          <input aria-label="student name" placeholder="student name" />
         </div>
 
         <div className="add-subject-row">
-          <label>Subject Code</label>
+          <label>Email</label>
           <br />
-          <input
-            aria-label="Subject code"
-            placeholder="subject code"
-          />
+          <input aria-label="email" placeholder="email" />
         </div>
 
         <div className="add-subject-row">
-          <label>Coord Name</label>
+          <label>gender</label>
           <br />
-          <select
-            aria-label="Coord name"
-          >
-            <option value="">اختر المنسق</option>
+          <select aria-label="الجنس">
+            <option>الجنس</option>
           </select>
         </div>
 
         <div className="add-subject-row">
-          <label>Specialization Name</label>
+          <label>specalization name</label>
           <br />
-          <select
-            aria-label="Specialization name"
-          >
-            <option>اختر التخصص</option>
-           
-              <option>
-              </option>
+          <select aria-label="specalization">
+            <option value="">اختر لاختصاص</option>
           </select>
         </div>
 
         <div className="add-subject-row">
-          <label>Subject credit hours</label>
+          <label>Specalization code</label>
+          <br />
+          <input aria-label="specalization code" placeholder="specalization code" />
+        </div>
+
+        <div className="add-subject-row">
+          <label>student birthday</label>
           <br />
           <input
             type="number"
             min="0"
-            aria-label="Credit hours"
-            placeholder="subject credithours"
+            aria-label="birthday"
+            placeholder="student birthday"
           />
         </div>
-
+        <div className="add-subject-row">
+          <label>year</label>
+          <br />
+          <input type="number" min="0" aria-label="year" placeholder="year" />
+        </div>
 
         <div className="add-subject-actions">
-          <button
-            className="add-subject-button"
-            type="button">
-              add student
+          <button className="add-subject-button" type="button">
+            add student
           </button>
         </div>
       </div>
     </div>
-  )
+  );
 }

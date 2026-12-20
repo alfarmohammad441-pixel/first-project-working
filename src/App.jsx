@@ -12,6 +12,7 @@ import AddPayment from "./pages/students/addpayment.jsx";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Enrollments from "./pages/admin/enrollments.jsx";
 import AddStudent from "./pages/admin/addstudent.jsx";
+import AddExams from "./pages/admin/addexams.jsx";
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/" element={<Layout />}>
         <Route path="dashboardadmin" element={<ProtectedRoute roles={["admin"]}><Dashbordadmin /></ProtectedRoute>} />
+        <Route path="addexams" element={<ProtectedRoute roles={["admin"]}><AddExams/></ProtectedRoute>} />
         <Route path="addstudent"element={<ProtectedRoute roles={["admin"]}><AddStudent/></ProtectedRoute>}/>
         <Route path="enrollments" element={<ProtectedRoute roles={["admin"]}><Enrollments /></ProtectedRoute>} />
         <Route path="dashboard" element={<ProtectedRoute roles={["student"]}><Dashbord /></ProtectedRoute>} />
@@ -27,7 +29,7 @@ function App() {
         <Route path="addpayment" element={<ProtectedRoute roles={["student"]}><AddPayment /></ProtectedRoute>} />
         <Route path="students" element={<ProtectedRoute roles={["student"]}><Studentpage /></ProtectedRoute>} />
         <Route path="subjects" element={<ProtectedRoute roles={["student"]}><Subjectpage /></ProtectedRoute>} />
-        <Route path="exams" element={<ProtectedRoute roles={["student"]}><Exams /></ProtectedRoute>} />
+        <Route path="exams" element={<ProtectedRoute roles={["student","admin"]}><Exams /></ProtectedRoute>} />
         <Route path="payments" element={<ProtectedRoute roles={["student"]}><Paymentpage /></ProtectedRoute>} />
       </Route>
     </Routes>

@@ -51,24 +51,22 @@ const filteredSubjects = subject.filter((studentsubject) =>
           <Table className="student-table">
             <TableHead className="student-head">
               <TableRow>
-                <TableCell>ID</TableCell>
-                <TableCell>name</TableCell>
-                <TableCell>credithours</TableCell>
-                <TableCell>code</TableCell>
-                <TableCell>Semester</TableCell>
+                <TableCell align="center">subject ID</TableCell>
+                <TableCell align="center">subject name</TableCell>
+                <TableCell align="center">subject credithours</TableCell>
+                <TableCell align="center">subject code</TableCell>
+                <TableCell align="center">Semester</TableCell>
               </TableRow>
             </TableHead>
 
             <TableBody>
               {filteredSubjects.map((subjecttable) => (
                 <TableRow key={subjecttable.ID}>
-                  <TableCell>{subjecttable.ID}</TableCell>
-                  <TableCell>{subjecttable.name}</TableCell>
-                  <TableCell>
-                    {subjecttable.credithours}
-                  </TableCell>
-                  <TableCell>{subjecttable.code}</TableCell>
-                  <TableCell>{subjecttable.Semester}</TableCell>
+                  <TableCell align="center">{subjecttable.ID}</TableCell>
+                  <TableCell align="center">{subjecttable.name}</TableCell>
+                  <TableCell align="center">{subjecttable.credithours}</TableCell>
+                  <TableCell align="center">{subjecttable.code}</TableCell>
+                  <TableCell align="center">{subjecttable.Semester}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

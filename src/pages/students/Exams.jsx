@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import "./studentpage.css";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -9,8 +9,12 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { Search } from "lucide-react";
 import axios from "axios";
+import { useNavigate } from "react-router";
+import { Authcontext } from "../../context/Authcontext";
 
 export default function Exams() {
+  const navigate = useNavigate();
+  const { role } = useContext(Authcontext);
   const [exam, setexam] = useState([]);
   const [searchexams, setSearchexams] = useState("");
   const backendURL4 = process.env.REACT_APP_API_backendURL4;
@@ -23,7 +27,7 @@ export default function Exams() {
       })
       .catch((error) => {
         console.error("Error:", error);
-      });
+      }, [backendURL4]);
   });
   
 
@@ -32,6 +36,15 @@ export default function Exams() {
     .toLowerCase()
     .includes(searchexams.toLowerCase())    
   );
+  function handleaddexams() {
+    if (role === "admin") {
+      navigate("/addexams");
+    } else {
+      alert("عذراً صلاحياتك لا تسمح بفتح هذه الواجهة");
+    }
+  }
+    
+
   return (
     <>
       <div className="table">
@@ -47,35 +60,44 @@ export default function Exams() {
             onChange={(event) => setSearchexams(event.target.value)}
           />
         </div>
+
+        {role === "admin" && (
+          <button
+            className="add-student-button"
+            onClick={handleaddexams}
+          >
+            + Add Exams
+          </button>
+        )}
         <button className="studentbutton">filter</button>
         <div className="student">
           <Table>
             <TableHead className="student-head">
               <TableRow>
-                <TableCell align="right">ID</TableCell>
-                <TableCell align="right">name</TableCell>
-                <TableCell align="right">subjectname</TableCell>
-                <TableCell align="right">email</TableCell>
-                <TableCell align="right">code</TableCell>
-                <TableCell align="right">Date</TableCell>
-                <TableCell align="right">starttime</TableCell>
-                <TableCell align="right">endtime</TableCell>
-                <TableCell align="right">status</TableCell>
+                <TableCell align="center">ID</TableCell>
+                <TableCell align="center">Student Name</TableCell>
+                <TableCell align="center">Subject Name</TableCell>
+                <TableCell align="center"> Student Email</TableCell>
+                <TableCell align="center">Subject Code</TableCell>
+                <TableCell align="center">Exam Date</TableCell>
+                <TableCell align="center">Start Time</TableCell>
+                <TableCell align="center">End Time</TableCell>
+                <TableCell align="center">Status</TableCell>
               </TableRow>
             </TableHead>
              
             <TableBody>
               {filteredExams.map((studentexams) => (
                 <TableRow key={studentexams.ID}>
-                  <TableCell align="right">{studentexams.ID}</TableCell>
-                  <TableCell align="right">{studentexams.name}</TableCell>
-                  <TableCell align="right">{studentexams.subjectname}</TableCell>
-                  <TableCell align="right">{studentexams.email}</TableCell>
-                  <TableCell align="right">{studentexams.code}</TableCell>
-                  <TableCell align="right">{studentexams.Date}</TableCell>
-                  <TableCell align="right">{studentexams.starttime}</TableCell>
-                  <TableCell align="right">{studentexams.endtime}</TableCell>
-                  <TableCell align="right">{studentexams.status}</TableCell>
+                  <TableCell align="center">{studentexams.ID}</TableCell>
+                  <TableCell align="center">{studentexams.name}</TableCell>
+                  <TableCell align="center">{studentexams.subjectname}</TableCell>
+                  <TableCell align="center">{studentexams.email}</TableCell>
+                  <TableCell align="center">{studentexams.code}</TableCell>
+                  <TableCell align="center">{studentexams.Date}</TableCell>
+                  <TableCell align="center">{studentexams.starttime}</TableCell>
+                  <TableCell align="center">{studentexams.endtime}</TableCell>
+                  <TableCell align="center">{studentexams.status}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

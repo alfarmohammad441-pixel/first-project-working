@@ -42,18 +42,18 @@ export default function Enrollments() {
           <Table className="student-table">
             <TableHead id="student-head">
               <TableRow>
-                <TableCell align="right">name</TableCell>
-                <TableCell align="right">email</TableCell>
-                <TableCell align="center">specalization</TableCell>
-                <TableCell align="center">code</TableCell>
+                <TableCell align="center"> enrollment name</TableCell>
+                <TableCell align="center"> enrollment email</TableCell>
+                <TableCell align="center"> enrollment specalization</TableCell>
+                <TableCell align="center"> specalization code</TableCell>
               </TableRow>
             </TableHead>
 
             <TableBody>
               {studentenrollments.map((studentenrollments) => (
                 <TableRow>
-                  <TableCell align="right">{studentenrollments.name}</TableCell>
-                  <TableCell align="right">
+                  <TableCell align="center">{studentenrollments.name}</TableCell>
+                  <TableCell align="center">
                     {studentenrollments.email}
                   </TableCell>
                   <TableCell align="center">

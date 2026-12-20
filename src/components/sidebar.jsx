@@ -54,6 +54,11 @@ function Sidebar({ isOpen, onNavigate }) {
               <Users size={19} />
               <span>Enrollments</span>
             </NavLink>
+
+            <NavLink to="/exams" className="sidebar-link" onClick={onNavigate}>
+              <CalendarDays size={19} />
+              <span>Exams</span>
+            </NavLink>
           </>
         ) : (
           <>
