@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import "./studentpage.css";
+import { useState, useEffect, useContext } from "react";
+import "./App.css";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -10,9 +10,11 @@ import Paper from "@mui/material/Paper";
 import { Search } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { Authcontext } from "../../context/Authcontext";
 
 export default function Student() {
   const navigate = useNavigate();
+  const {role}=useContext(Authcontext);
   const [student, setstudent] = useState([]);
   const [search, setSearch] = useState("");
   const backendURL2 = process.env.REACT_APP_API_backendURL2;
@@ -45,10 +47,10 @@ export default function Student() {
     <>
       <div className="table">
         <h1>Student</h1>
-        <button className="add-student-button" onClick={handleAdd}>
-          {" "}
+        {role==="student"&&(<button className="add-student-button" onClick={handleAdd}>
           +Add subject
         </button>
+        )}
         <TableContainer component={Paper}></TableContainer>
         <div className="search">
           <Search size={30} />

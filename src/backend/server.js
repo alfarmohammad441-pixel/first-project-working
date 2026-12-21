@@ -125,8 +125,9 @@ app.post("/subjecttable", async (req, res) => {
 });
 
 app.post("/paymenttable", async (req, res) => {
-  const { type, studentId, amount, subjectId, status } = req.body ?? {};
+  const { type, studentId, amount, totalpaid, subjectId, status } = req.body ?? {};
   const paymentAmount = Number(amount);
+  const paidAmount = Number(totalpaid);
   const stuid = Number(studentId);
   const subid = Number(subjectId);
 
@@ -137,6 +138,10 @@ app.post("/paymenttable", async (req, res) => {
     !status.trim() ||
     !Number.isFinite(paymentAmount) ||
     paymentAmount <= 0 ||
+    totalpaid === undefined ||
+    totalpaid === null ||
+    !Number.isFinite(paidAmount) ||
+    paidAmount < 0 ||
     !Number.isInteger(stuid) ||
     stuid <= 0 ||
     !Number.isInteger(subid) ||
@@ -149,9 +154,9 @@ app.post("/paymenttable", async (req, res) => {
   try {
     connection = await odbc.connect(connectionString);
     await connection.query(
-      `INSERT INTO paymenttable ([type], stuid, amount, subid, status) VALUES (${sqlString(
+      `INSERT INTO paymenttable ([type], stuid, amount, subid, status, totalpaid) VALUES (${sqlString(
         type.trim(),
-      )}, ${stuid}, ${paymentAmount}, ${subid}, ${sqlString(status.trim())})`,
+      )}, ${stuid}, ${paymentAmount}, ${subid}, ${sqlString(status.trim())}, ${paidAmount})`,
     );
     const insertedRows = await connection.query("SELECT @@IDENTITY AS ID");
     const paymentId = Number(insertedRows[0]?.ID);
@@ -166,6 +171,7 @@ app.post("/paymenttable", async (req, res) => {
       amount: paymentAmount,
       subjectId: subid,
       status: status.trim(),
+      totalpaid: paidAmount,
     });
   } catch (e) {
     console.error("Error creating payment:", e);
@@ -384,6 +390,14 @@ app.get("/studentenrollments", async (_, res) => {
 app.get("/specalization", async (_, res) => {
   try {
     res.json(await query("SELECT * FROM specializationtable"));
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+app.get("/examscenter", async (_, res) => {
+  try {
+    res.json(await query("SELECT * FROM examscenter"));
   } catch (e) {
     res.status(500).json({ error: e.message });
   }

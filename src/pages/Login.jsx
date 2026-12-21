@@ -1,7 +1,7 @@
 import { useContext, useState } from "react";
 
 import { GraduationCap, Mail, Lock, Eye, EyeOff} from "lucide-react";
-import "./style.css";
+import "./students/App.css";
 import { Authcontext } from "../context/Authcontext";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";

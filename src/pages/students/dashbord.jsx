@@ -15,7 +15,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { useState, useEffect } from "react";
-import "./studentpage.css";
+import "./App.css";
 import StudentSpecialization from "./studentspecalization";
 
 export default function Dashbord() {

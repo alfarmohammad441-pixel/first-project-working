@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import "./studentpage.css";
+import "./App.css";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -55,7 +55,6 @@ const filteredSubjects = subject.filter((studentsubject) =>
                 <TableCell align="center">subject name</TableCell>
                 <TableCell align="center">subject credithours</TableCell>
                 <TableCell align="center">subject code</TableCell>
-                <TableCell align="center">Semester</TableCell>
               </TableRow>
             </TableHead>
 
@@ -66,7 +65,6 @@ const filteredSubjects = subject.filter((studentsubject) =>
                   <TableCell align="center">{subjecttable.name}</TableCell>
                   <TableCell align="center">{subjecttable.credithours}</TableCell>
                   <TableCell align="center">{subjecttable.code}</TableCell>
-                  <TableCell align="center">{subjecttable.Semester}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

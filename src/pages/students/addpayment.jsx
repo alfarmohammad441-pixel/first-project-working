@@ -1,5 +1,5 @@
 import axios from "axios";
-import "./studentpage.css";
+import "./App.css";
 import { useEffect, useState } from "react";
 
 export default function AddPayment() {
@@ -66,12 +66,16 @@ export default function AddPayment() {
 
   const handleAddpayment = async () => {
     const paymentAmount = Number(amount);
+    const paidAmount = Number(totalpaid);
     if (
       !paymenttype.trim() ||
       !name ||
       !subjectname ||
       !Number.isFinite(paymentAmount) ||
       paymentAmount <= 0 ||
+      totalpaid.trim() === "" ||
+      !Number.isFinite(paidAmount) ||
+      paidAmount < 0 ||
       !status.trim()
     ) {
       setError("يرجى تعبئة جميع الحقول المطلوبة");
@@ -88,12 +92,14 @@ export default function AddPayment() {
         type: paymenttype.trim(),
         studentId: Number(name),
         amount: paymentAmount,
+        totalpaid: paidAmount,
         subjectId: Number(subjectname),
         status: status.trim(),
       });
       setSuccess("تمت إضافة الدفعة بنجاح!");
       setpaymenttype("");
       setamount("");
+      settotalpaid("");
       setstatus("");
     } catch (requestError) {
       console.error("Error adding payment:", requestError);
@@ -184,7 +190,9 @@ export default function AddPayment() {
           <br />
           <input
             type="number"
-            placeholder="Total paid"
+            aria-label="Payment totalpaid"
+            placeholder="totalpaid"
+            min="0"
             value={totalpaid}
             onChange={(e) => settotalpaid(e.target.value)}
           />

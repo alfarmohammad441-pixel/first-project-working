@@ -5,6 +5,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import axios from "axios";
+import { Search } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 export default function Enrollments() {
@@ -34,13 +35,21 @@ export default function Enrollments() {
     <>
       <div className="table">
         <h1>Enrollments</h1>
+            <div className="search">
+          <Search size={30} />
+          <input
+            type="text"
+            placeholder="Search..."
+            
+          />
+        </div>
         <button className="add-student-button" onClick={handleaddstudent}>
           +Add student
         </button>
         <TableContainer />
         <div className="student">
           <Table className="student-table">
-            <TableHead id="student-head">
+            <TableHead className="student-head">
               <TableRow>
                 <TableCell align="center"> enrollment name</TableCell>
                 <TableCell align="center"> enrollment email</TableCell>

@@ -8,7 +8,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import "./studentpage.css";
+import "./App.css";
 import { useState, useEffect } from "react";
 
 export default function StudentSpecialization() {

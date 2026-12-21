@@ -1,67 +1,74 @@
-import React from 'react'
+import React from "react";
 
 export default function AddExams() {
   return (
     <div className="add-subject">
-      <h1>add student</h1>
-      <h3>fill the form to add student</h3>
+      <h1>add Exam</h1>
+      <h3>fill the form to add Exam</h3>
       <div className="add-subject-container">
         <div className="add-subject-row">
-          <label>Student Name</label>
+          <label>Subject Name</label>
           <br />
-          <input aria-label="student name" placeholder="student name" />
-        </div>
-
-        <div className="add-subject-row">
-          <label>Email</label>
-          <br />
-          <input aria-label="email" placeholder="email" />
-        </div>
-
-        <div className="add-subject-row">
-          <label>gender</label>
-          <br />
-          <select aria-label="الجنس">
-            <option>الجنس</option>
+          <select aria-label="subject name" placeholder="subject name">
+            <option>اختار المادة</option>
           </select>
         </div>
 
         <div className="add-subject-row">
-          <label>specalization name</label>
-          <br />
-          <select aria-label="specalization">
-            <option value="">اختر لاختصاص</option>
-          </select>
-        </div>
-
-        <div className="add-subject-row">
-          <label>Specalization code</label>
-          <br />
-          <input aria-label="specalization code" placeholder="specalization code" />
-        </div>
-
-        <div className="add-subject-row">
-          <label>student birthday</label>
+          <label>وقت بدء الامتحان</label>
           <br />
           <input
+            aria-label="start time"
+            placeholder="start exam"
             type="number"
-            min="0"
-            aria-label="birthday"
-            placeholder="student birthday"
+            min='0'
           />
         </div>
         <div className="add-subject-row">
-          <label>year</label>
+          <label>وقت انتهاء الامتحان</label>
           <br />
-          <input type="number" min="0" aria-label="year" placeholder="year" />
+          <input
+            aria-label="end time"
+            placeholder="end exam"
+            type="number"
+            min='0'
+          />
         </div>
+
+        <div className="add-subject-row">
+          <label>المركز الامتحاني</label>
+          <br />
+          <select aria-label="المركز الامتحاني">
+            <option>اختار مركز الامتحان</option>
+          </select>
+        </div>
+
+
+        <div className="add-subject-row">
+          <label>تاريخ الامتحان</label>
+          <br />
+          <input
+            aria-label="exam date"
+            placeholder="exam date"
+          />
+        </div>
+
+        <div className="add-subject-row">
+          <label>status</label>
+          <br />
+          <input
+            aria-label="status"
+            placeholder="exam status"
+          />
+        </div>
+      
 
         <div className="add-subject-actions">
           <button className="add-subject-button" type="button">
-            add student
+            add exam
           </button>
         </div>
       </div>
     </div>
-  )
+  );
 }

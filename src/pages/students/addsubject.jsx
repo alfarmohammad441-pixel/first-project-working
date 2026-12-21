@@ -1,5 +1,5 @@
 import axios from "axios";
-import "./studentpage.css";
+import "./App.css";
 import { useEffect, useState } from "react";
 
 export default function AddSubject() {
