@@ -18,26 +18,17 @@ export default function Login() {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  async function options() {
-    if (username==="مدير المشروع" && password==="admin") {
-      const user = {
-        id: 1,
-        username: "مدير المشروع",
-        email: "admin@example.com",
-        role: "admin"
-      };
-      setUsers(user);
+  async function options(role) {
+    if (role==="admin") {
       navigate("/dashboardadmin");
+      setUsers(navigate);
+      
       return;
-    }else if (username==="عمر الفار" && password==="student") {
-      const user = {
-        id: 2,
-        username: "عمر الفار",
-        email: "student@example.com",
-        role: "student"
-      };
-      setUsers(user);
-      navigate("/dashboard");
+    }else if (role==="student") {
+       navigate("/dashboard");
+     
+      setUsers(navigate);
+     
       return;
     }
 
